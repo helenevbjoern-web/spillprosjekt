@@ -1,0 +1,31 @@
+<section>
+    <form class="skjema" id="kontaktSkjema">
+        <link rel="stylesheet" href="kontaktoss.css">
+    <h2>Kontakt oss 🎪</h2>
+
+    <div class="kontaktinfo">
+      <span>📍 <strong>Adresse:</strong> Sem Sælands vei 8, 7012 Trondheim</span>
+      <span>📧 <strong>E-post:</strong> <a href="mailto:ingrku@ntnu.no">ingrku@ntnu.no</a></span>
+      <span>📞 <strong>Telefon:</strong> <a href="tel:41113344">411 13 344</a></span>
+    </div>
+
+    <label for="navn">Navn:</label>
+    <input type="text" id="navn" name="navn" required>
+
+    <label for="epost">E-post:</label>
+    <input type="email" id="epost" name="epost" required>
+
+    <label for="melding">Melding:</label>
+    <textarea id="melding" name="melding" rows="4" maxlength="500" placeholder="Skriv meldingen din her..." required></textarea>
+    <small id="teller">0 / 500 tegn</small>
+
+    <button type="submit" id="sendKnapp">
+      <span>Send inn</span>
+      <div class="spinner" id="spinner"></div>
+    </button>
+  
+    <div id="takkMelding">🎉 Takk for tilbakemeldingen!</div>
+  </form>
+
+  <script src="kontaktoss.js"></script>
+</section>

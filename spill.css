@@ -1,0 +1,42 @@
+#spillbrett {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  margin: 40px auto;
+  padding: 20px; /* gir plass til stripene */
+  background-image: url("./striper.jpg");
+  background-repeat: repeat; /* repeterer stripene */
+  background-size: cover; /* eller 'contain' hvis du vil tilpasse */
+  border-radius: 10px; /* valgfritt: avrundede hjørner */
+  width: max-content;
+
+
+}
+
+
+.hull {
+  width: 100px;
+  height: 100px;
+  background-color: #b48e8e;
+  border: 2px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+.muldvarp {
+  animation: pop 0.3s ease-in-out;
+}
+
+.klovn{
+  width: 105px;
+  height: 105px;
+}
+@keyframes pop {
+  0% { transform: scale(0); }
+  100% { transform: scale(1); }
+}
+.score{
+  align-items: center;
+}
