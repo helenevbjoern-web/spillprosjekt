@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slå mulvarpene</title>
+  <link rel="stylesheet" href="forside.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script> 
+</head>
+<body>
+  <nav class="meny-container">
+    <ul class="meny">
+      <li><button id="forsideKnapp" onclick="visSide('forside')">Forsiden</button></li>
+      <li><button id="introduksjonKnapp" onclick="visSide('introduksjon')">Introduksjon</button></li>
+      <li><button id="omossKnapp" onclick="visSide('omoss')">Om oss</button></li>
+      <li><button id="kontaktossKnapp" onclick="visSide('kontaktoss')">Kontakt oss</button></li>
+    </ul>
+  </nav>
+
+  <main id="innhold"></main>
+
+  <script src="forside.js"></script>
+</body>
+</html>
+
+

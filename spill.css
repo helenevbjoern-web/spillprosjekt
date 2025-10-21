@@ -1,0 +1,12 @@
+.sirkusbakgrunn {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  opacity: 0.5;
+  z-index: -1;
+  object-fit: cover;
+  opacity: 0.5;            /* Gjør bildet diskret og bakgrunnsaktig */
+  pointer-events: none;    /* Hindrer at bildet blokkerer klikk eller interaksjon */
+}

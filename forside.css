@@ -1,0 +1,79 @@
+body { /*grunnstil for hele siden*/
+  margin: 0;
+  font-family: sans-serif;
+  background-color: rgb(239, 163, 163);
+}
+
+.meny-container { /*menyboksen*/
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: #760d0dc7;
+  border-bottom: 2px solid #29050551;
+  z-index: 1000;
+  padding: 1rem 0;
+}
+.meny { /*redigering av menyen*/
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.meny button { /* Stil for hver knapp*/
+  padding: 0.5rem 1rem;
+  border: 1.8px solid black;
+  border-radius: 10px;
+  background-color: #760d0db4;
+  cursor: pointer; /*musepekeren blir en hånd når du holder over*/
+  font-weight: bold;
+  color: #ded7da;
+}
+
+main {
+  margin-top: 120px; /* plass til menyen */
+  padding: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.meny button.aktiv {
+  background-color: #eeebec; /* Rosa bakgrunn */
+  color: #760d0de2;
+  font-weight: bold;
+  border: 2px solid #760d0d;
+}
+
+.sirkusbakgrunn {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  opacity: 0.5;
+  z-index: -1;
+  object-fit: cover;
+  opacity: 0.5;            /* Gjør bildet diskret og bakgrunnsaktig */
+  pointer-events: none;    /* Hindrer at bildet blokkerer klikk eller interaksjon */
+}
+
+#overskrift{
+  margin-top: -3rem;
+  text-align: center;
+}
+#ingress{
+  text-decoration: underline;
+}
+
+#spillKnapp{
+  background-color: rgb(116, 44, 44);
+  color: rgb(195, 44, 44);
+  padding: 20px 40px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+
