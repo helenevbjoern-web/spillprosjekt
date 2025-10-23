@@ -1,3 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const startKnapp = document.getElementById('startSpill');
+  const introduksjonSection = document.querySelector('.introduksjon-side');
+  if (introduksjonSection) {
+    console.log("introduksjon-seksjonen er lastet inn!");
+  }
 });

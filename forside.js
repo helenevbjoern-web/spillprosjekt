@@ -13,11 +13,7 @@ function visSide(filnavn) {
   if (filnavn === 'forside') {
     innhold.innerHTML = `
       <h1 id="overskrift">Om å gjøre å <span id="ingress">bare</span> slå klovnene</h1>
-      <div style="display:flex; justify-content:center; align-items:center; height:100vh;">
-        <button id="spillKnapp" style="padding:20px 40px; font-size:20px; border:none; border-radius:10px; background-color:green; color:white; cursor:pointer;">
-          Spill
-        </button>
-      </div>
+        <button id="spillKnapp">Spill</button>
     `;
     const bilde = document.createElement('img');
     bilde.src = 'https://cdn.pixabay.com/photo/2025/08/28/07/49/circus-tent-9801408_960_720.png';
@@ -33,9 +29,27 @@ function visSide(filnavn) {
       visSide('spill'); // Dette laster spill.html
     });
 }
-  } else if (filnavn === 'spill') {
+
+
+} else if (filnavn === 'spill') {
   $("#innhold").load("spill.html", function () {
-    // Last JS og CSS hvis du har spill.js/spill.css
+    // Last spill.js
+    const eksisterendeScript = document.querySelector(`script[src="spill.js"]`);
+    if (!eksisterendeScript) {
+      const script = document.createElement("script");
+      script.src = "spill.js";
+      script.defer = true;
+      document.body.appendChild(script);
+    }
+
+    // Last spill.css hvis du har det
+    const eksisterendeCSS = document.querySelector(`link[href="spill.css"]`);
+    if (!eksisterendeCSS) {
+      const css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = "spill.css";
+      document.head.appendChild(css);
+    }
   });
 
   const bilde = document.createElement('img');
@@ -80,4 +94,38 @@ function visSide(filnavn) {
 document.addEventListener('DOMContentLoaded', () => {
   visSide('forside');
 });
+
+
+// Lag container for tickets
+const container = document.createElement("div");
+container.id = "ticket-container";
+document.body.appendChild(container);
+
+// Funksjon for å lage en ticket
+function createTicket() {
+const ticket = document.createElement("div");
+ticket.className = "ticket";
+ticket.textContent = "🎟️";
+
+// Tilfeldig horisontal posisjon
+ticket.style.left = Math.random() * 100 + "vw";
+
+// Tilfeldig varighet mellom 5-10 sekunder
+ticket.style.animationDuration = 5 + Math.random() * 5 + "s";
+
+container.appendChild(ticket);
+
+// Fjern når animasjonen er ferdig
+ticket.addEventListener("animationend", () => {
+ticket.remove();
+});
+}
+
+// Lag nye tickets jevnlig
+setInterval(createTicket, 300);
+
+
+
+
+
 

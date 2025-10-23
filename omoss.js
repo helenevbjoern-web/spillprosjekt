@@ -1,5 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
-  console.log("Om oss-siden er lastet inn!");
-
-  // Du kan legge til interaktivitet her senere, f.eks. animasjoner eller knapper
+  const omossSection = document.querySelector('.omoss-side');
+  if (omossSection) {
+    console.log("Om oss-seksjonen er lastet inn!");
+  }
 });

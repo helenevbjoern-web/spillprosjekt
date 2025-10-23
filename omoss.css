@@ -1,77 +1,71 @@
-
 .info-beskrivelse {
-  padding: 2rem;
-  background-color: #f0f8ff;
-  text-align: center;
-  border: 2px solid #D62828;         /* Rød kant rundt boksen */
-  border-radius: 12px;               /* Myke hjørner */
-  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); /* Lett skygge */
-  max-width: 800px;                  /* Begrens bredde */
-  margin: 2rem auto;                 /* Sentrer boksen på siden */
+  padding: 2rem; 
+  background-color: #f0f8ff; 
+  text-align: center; 
+  border: 2px solid #760d0de2; /* Rød kant rundt boksen */ 
+  border-width: 1mm;
+  border-radius: 12px; /* Myke hjørner */ 
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); /* Lett skygge */ 
+  max-width: 800px; /* Begrens bredde */ 
+  margin: 0 auto 1.5rem auto; /* Sentrer boksen på siden */ 
 }
-
-h1, h2 {                /*overskrifter*/
-  color: black;
+h1, h2 { /*overskrifter*/ 
+  color: black; 
   margin-bottom: 1rem;
-}
-
-body {
-  margin-top: 0; /* fjern standard browser-margin */
-  padding-top: 0; 
-}
-
-.rad-mal {
-  display: flex;
-  gap: 2rem; /* Avstand mellom boksene */
-  justify-content: center;
-  flex-wrap: wrap; /* Gjør at de hopper ned hvis skjermen er liten */
-  margin: 2rem auto;
-}
-
+} 
+.rad-mal { 
+  display: flex; 
+  gap: 2rem; /* Avstand mellom boksene */ 
+  justify-content: center; 
+  flex-wrap: wrap; /* Gjør at de hopper ned hvis skjermen er liten */ 
+  margin: 0 auto 1.5rem auto;;
+} 
 .info-malgruppe,
-.info-mal {
-  flex: 1 1 300px; /* Minimum bredde, vokser jevnt */
-  padding: 1.5rem;
-  background-color: #f0f8ff;
-  border: 2px solid black;
-  border-radius: 12px;
-  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+.info-mal { flex: 1 1 300px; /* Minimum bredde, vokser jevnt */ 
+  padding: 1.5rem; 
+  background-color: #f0f8ff; 
+  border: 2px solid #760d0de2; 
+  border-radius: 12px; 
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); 
+} 
+
+.info-boks { 
+  margin-top: 1.5rem; 
+  padding: 1rem; 
+  border-left: 4px solid #760d0de2; 
+  background-color: #ffffff; 
+  box-shadow: 0 0 10px rgba(0,0,0,0.1); 
+} 
+.info-tema { 
+  padding: 2rem; 
+  background-color: #f0f8ff; 
+  border: 2px solid #760d0de2; /* Rød kant rundt boksen */ 
+  border-width: 1mm;
+  border-radius: 12px; /* Myke hjørner */ 
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); /* Lett skygge */ 
+  max-width: 800px; /* Begrens bredde */ 
+  margin: 0 auto 1.5rem auto;; /* Sentrer boksen på siden */ 
 }
-
-.info-boks {
-  margin-top: 1.5rem;
-  padding: 1rem;
-
-  border-left: 4px solid black;
-  background-color: #ffffff;
-  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+.team { 
+  display: flex; 
+  justify-content: center; 
+  flex-wrap: wrap; 
+  gap: 25px; 
 }
-
-.info-tema {
-  padding: 2rem;
-  background-color: #f0f8ff;
-  border: 2px solid #D62828;         /* Rød kant rundt boksen */
-  border-radius: 12px;               /* Myke hjørner */
-  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); /* Lett skygge */
-  max-width: 800px;                  /* Begrens bredde */
-  margin: 2rem auto;                 /* Sentrer boksen på siden */
-}
-
-.team {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 25px;
-}
-
 .info-beskrivelse,
 .info-malgruppe,
 .info-mal,
-.info-tema {
+.info-tema { 
   display: flex;
   flex-direction: column; /* viktig for tekstblokker */
   justify-content: center; /* vertikal sentrering */
-  align-items: center;     /* horisontal sentrering */
-  text-align: center;      /* sentrerer tekst i linjer */
+  align-items: center; /* horisontal sentrering */
+  text-align: center; /* sentrerer tekst i linjer */ 
 }
 
+
+.omoss-side {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Ctext x='20' y='80' font-size='90'%3E%F0%9F%8E%A1%3C/text%3E%3Ctext x='125' y='185' font-size='90'%3E%F0%9F%8E%A0%3C/text%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 250px 250px;
+}
