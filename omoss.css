@@ -1,6 +1,11 @@
+.omoss-side {
+  margin-top: -30px; /* flytter hele seksjonen opp */
+  /* eller */
+  padding-top: 0;    /* hvis du har for mye luft over */
+}
 .info-beskrivelse {
   padding: 2rem; 
-  background-color: #f0f8ff; 
+  background-color: rgba(243, 202, 202, 0.737);
   text-align: center; 
   border: 2px solid #760d0de2; /* Rød kant rundt boksen */ 
   border-width: 1mm;
@@ -8,6 +13,7 @@
   box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); /* Lett skygge */ 
   max-width: 800px; /* Begrens bredde */ 
   margin: 0 auto 1.5rem auto; /* Sentrer boksen på siden */ 
+  box-shadow: 0 0 25px 10px rgba(213, 69, 117, 0.3); /* glød */
 }
 h1, h2 { /*overskrifter*/ 
   color: black; 
@@ -23,28 +29,27 @@ h1, h2 { /*overskrifter*/
 .info-malgruppe,
 .info-mal { flex: 1 1 300px; /* Minimum bredde, vokser jevnt */ 
   padding: 1.5rem; 
-  background-color: #f0f8ff; 
+  background-color: rgba(243, 202, 202, 0.737);
   border: 2px solid #760d0de2; 
   border-radius: 12px; 
-  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); 
+  box-shadow: 0 0 25px 10px rgba(240, 216, 224, 0.3);
 } 
-
 .info-boks { 
   margin-top: 1.5rem; 
   padding: 1rem; 
   border-left: 4px solid #760d0de2; 
-  background-color: #ffffff; 
-  box-shadow: 0 0 10px rgba(0,0,0,0.1); 
+  background-color: rgba(243, 202, 202, 0.737);
+  box-shadow: 0 0 25px 10px rgba(240, 216, 224, 0.3);
 } 
 .info-tema { 
   padding: 2rem; 
-  background-color: #f0f8ff; 
+  background-color: rgba(243, 202, 202, 0.737);
   border: 2px solid #760d0de2; /* Rød kant rundt boksen */ 
   border-width: 1mm;
   border-radius: 12px; /* Myke hjørner */ 
-  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); /* Lett skygge */ 
-  max-width: 800px; /* Begrens bredde */ 
+  max-width: 900px; /* Begrens bredde */ 
   margin: 0 auto 1.5rem auto;; /* Sentrer boksen på siden */ 
+  box-shadow: 0 0 25px 10px rgba(213, 69, 117, 0.3); /* glød */
 }
 .team { 
   display: flex; 
@@ -62,10 +67,22 @@ h1, h2 { /*overskrifter*/
   align-items: center; /* horisontal sentrering */
   text-align: center; /* sentrerer tekst i linjer */ 
 }
-
-
 .omoss-side {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Ctext x='20' y='80' font-size='90'%3E%F0%9F%8E%A1%3C/text%3E%3Ctext x='125' y='185' font-size='90'%3E%F0%9F%8E%A0%3C/text%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 250px 250px;
+}
+img {
+  width: 150px;            /* Endre størrelse */
+  height: 280px;
+  border: 2px solid #333;  /* Legg til ramme */
+  border-radius: 60% / 50%;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* Skyggeeffekt */
+  transition: box-shadow 0.3s ease;
+}
+.member img:hover {
+  box-shadow: 0 0 20px 8px rgba(213, 69, 117, 0.74); /* glød */
+}
+.tekst {
+  display: none;
 }
