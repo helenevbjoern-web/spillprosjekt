@@ -78,7 +78,7 @@ small { /* === Tegnteller === */
 form.skjema button[type="submit"] {/* === Send-knapp === */
   margin-top: 1.5rem;
   padding: 0.8rem 1.4rem;
-  background: linear-gradient(90deg, #d62828, #f77f00);
+  background: linear-gradient(90deg, #d69c28, #f77f00);
   color: white;
   border: none;
   border-radius: 8px;
@@ -92,40 +92,15 @@ form.skjema button[type="submit"] {/* === Send-knapp === */
   justify-content: center;
   gap: 0.5rem;
 }
-
-form.skjema button[type="submit"]:hover {
-  transform: scale(1.05);
+#sendKnapp{
+  transform: scale(1.6);
   background: linear-gradient(90deg, #f77f00, #fcbf49);
   box-shadow: 0 6px 18px rgba(247, 127, 0, 0.4);
-}
-
-
-
-/* === Takk for tilbakemelding === */
-#takkMelding {
-  margin-top: 1.5rem;
-  text-align: center;
-  font-size: 1.2rem;
-  color: green;
-  display: none;
-}
-.skjult {
-  display: none;
-}
-.vis {
+  border: 1px solid #d69c28;
   display: block;
-  color: green;
-  font-weight: bold;
-  margin-top: 10px;
+  margin-top: 1rem;
+  margin-left: 2rem; /* Skyver knappen mot høyre */
+  box-sizing: border-box;
+  position: relative;
+  left: -10px;
 }
-#spinner {
-  display: none;
-  margin-left: 10px;
-}
-
-#takkMelding.fadeIn {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-

@@ -1,6 +1,22 @@
 .spill-side{
-   margin-top: -50px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 999;
+  margin-top: 80px;
+
 }
+#status {
+  text-align: center;
+  margin-top: -10px;
+  margin:1rem auto 0 auto;
+  font-size: 1.2rem;
+  width: fit-content;
+}
+
 #info {
   display: flex;
   justify-content: center;
@@ -16,10 +32,6 @@
   margin-inline: auto;
   transition: transform 0.2s ease;
 }
-#startBtn {
-  display: none;
-}
-
 #info:hover {
   transform: scale(1.03);
 }
@@ -31,7 +43,6 @@ button {
   padding: 6px 12px;
   cursor: pointer;
 }
-
 /* Level og liv */
 .stat {
   background: rgba(255,255,255,0.9);
@@ -87,7 +98,6 @@ button {
   border: 2px solid #d00;
   border-radius: 8px;
   height: 125px;
-  width: 150px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -121,7 +131,7 @@ button {
 #status {
   font-size: 14px;
   color: #700;
-  text-align: center;
+  margin-top: 10px;
 }
 
 /* Klubbe som følger musa */

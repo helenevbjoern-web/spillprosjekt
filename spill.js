@@ -16,6 +16,7 @@ for (let i = 0; i < 9; i++) {
   const div = document.createElement("div");
   div.className = "cell";
   div.dataset.index = i;
+  div.dataset.occupied = "0";
   board.appendChild(div);
 }
 
@@ -62,13 +63,13 @@ function spawn() {
 
   if (special) {
     cell.dataset.type = "sirkusmann";
-    cell.innerHTML = `<img src="sirkusmann.png" alt="Sirkusmann" class="sirkusmann">`;
+    cell.innerHTML = '<img src="sirkusmann.png" alt="Sirkusmann" class="sirkusmann">';
   } else if (bad) {
     cell.dataset.type = "bomb";
-    cell.innerHTML = `<img src="bombe.png" alt="Bombe" class="bombe">`;
+    cell.innerHTML = '<img src="bombe.png" alt="Bombe" class="bombe">';
   } else {
     cell.dataset.type = "clown";
-    cell.innerHTML = `<img src="klovnefjes.jpg" alt="Klovn" class="clown">`;
+    cell.innerHTML = '<img src="klovnefjes.jpg" alt="Klovn" class="clown">';
   }
 
   const time = Math.max(400, 1200 - level * 80);
@@ -148,7 +149,7 @@ window.addEventListener("click", e => {
   const el = document.elementFromPoint(e.clientX, e.clientY);
   if (!el) return;
   const maybeCell = el.closest(".cell");
-  if (!maybeCell) return;
+  if (!maybeCell || maybeCell.dataset.occupied !== "1") return;
 
   if (maybeCell.dataset.type === "clown") {
     clearCell(maybeCell);
@@ -157,14 +158,7 @@ window.addEventListener("click", e => {
     clearCell(maybeCell);
   } else if (maybeCell.dataset.type === "sirkusmann") {
     clearCell(maybeCell);
-    lives++;          // gi 1 liv tilbake
+    lives++; // gi 1 liv tilbake
     updateHUD();
   }
-
-window.startSpillAutomatisk = () => {
-  if (typeof startBtn !== "undefined" && typeof startBtn.onclick === "function") {
-    startBtn.onclick();
-  }
-};
-
 });
