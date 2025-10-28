@@ -1,38 +1,41 @@
 function visSide(filnavn) {
   const innhold = document.getElementById('innhold');
 
-  // Fjern eventuell bakgrunnsbilde
-  const eksisterendeBakgrunn = document.querySelector('.sirkusbakgrunn');
-  if (eksisterendeBakgrunn) {
-    eksisterendeBakgrunn.remove();
-  }
+// Fjern sirkusbakgrunn og salaby-bilde
+  document.querySelectorAll('.sirkusbakgrunn, .salaby').forEach(el => el.remove());
 
-  // Tøm innhold før du legger inn nytt
+// Tøm innhold før du legger inn nytt
   innhold.innerHTML = "";
 
   if (filnavn === 'forside') {
-    innhold.innerHTML = `
-      <h1 id="overskrift"> 🎭 KLOVNEJAKTEN 🎭</h1>
-        <button id="spillKnapp">Spill</button>
-    `;
+//Legg til sirkus-bilde:
     const bilde = document.createElement('img');
     bilde.src = 'https://cdn.pixabay.com/photo/2025/08/28/07/49/circus-tent-9801408_960_720.png';
     bilde.alt = 'sirkusbildet';
     bilde.classList.add('sirkusbakgrunn'); // 🔗 Koble bildet til CSS-stylingen
+    document.body.appendChild(bilde);
+ // Legg til salaby-bilde:
+    const salabyBilde = document.createElement('img');
+    salabyBilde.src = 'salaby.png';
+    salabyBilde.alt = 'Salaby';
+    salabyBilde.classList.add('salaby');
+    document.body.appendChild(salabyBilde);
+//legger til innhold 
+    innhold.innerHTML = `
+      <h1 id="overskrift"> 🎭 KLOVNEJAKTEN 🎭</h1>
+        <button id="spillKnapp">Er du klar for å spille? trykk her</button>
+    `;
 
-  document.body.appendChild(bilde);
-  
-  // knapp til "spill"
-if (spillKnapp) {
-  spillKnapp.addEventListener('click', () => { /*Når man trykker på spillknappen begynner musikken og man kommer til spillsiden*/
-    const lyd = document.getElementById("bakgrunnMusikk"); /*spiller musikk*/
-    document.addEventListener("click", () => {     /*de fleste nettlesere blokkerer automatisk lyd, dette får lyden til å starte etter at man har klikket*/
-  if (lyd.paused) lyd.play();
-  });
-    visSide('spill');
-  });
-}
-
+    const spillKnapp = document.getElementById("spillKnapp");
+    if (spillKnapp) {
+      spillKnapp.addEventListener('click', () => { /*Når man trykker på spillknappen begynner musikken og man kommer til spillsiden*/
+        const lyd = document.getElementById("bakgrunnMusikk"); /*spiller musikk*/
+        document.addEventListener("click", () => {     /*de fleste nettlesere blokkerer automatisk lyd, dette får lyden til å starte etter at man har klikket*/
+          if (lyd.paused) lyd.play();
+        }, { once: true });
+        visSide('spill');
+      });
+    }
 } else if (filnavn === 'spill') {
   $("#innhold").load("spill.html", function () {
     // Last spill.js
