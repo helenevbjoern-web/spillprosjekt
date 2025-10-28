@@ -1,12 +1,21 @@
-body {
-  background: #df9393;
-  color: #900;
-  font-family: Arial, sans-serif;
-  text-align: center;
-  margin: 0;
-  padding: 40px;
-}
+.spill-side{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 999;
+  margin-top: 80px;
 
+}
+#status {
+  text-align: center;
+  margin-top: -10px;
+  margin:1rem auto 0 auto;
+  font-size: 1.2rem;
+  width: fit-content;
+}
 
 #info {
   display: flex;
@@ -23,7 +32,6 @@ body {
   margin-inline: auto;
   transition: transform 0.2s ease;
 }
-
 #info:hover {
   transform: scale(1.03);
 }
@@ -35,7 +43,6 @@ button {
   padding: 6px 12px;
   cursor: pointer;
 }
-
 /* Level og liv */
 .stat {
   background: rgba(255,255,255,0.9);
@@ -65,6 +72,13 @@ button {
   font-weight: bold;
   letter-spacing: 1px;
 }
+#startBtn.stop-mode {
+  background: linear-gradient(135deg, #6994d5, rgb(22, 13, 95));
+  color: #fff;
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+  transform: scale(1.05);
+}
+
 
 #startBtn:hover {
   background: linear-gradient(135deg, #ff6666, #c31111);
@@ -78,8 +92,6 @@ button {
   box-shadow: 0 0 10px rgba(255,100,100,0.5);
 }
 
-
-
 #board {
   display: grid;
   grid-template-columns: repeat(3, 150px);
@@ -92,7 +104,7 @@ button {
   background: white;
   border: 2px solid #d00;
   border-radius: 8px;
-  height: 150px;
+  height: 125px;
   display: flex;
   align-items: center;
   justify-content: center;
