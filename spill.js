@@ -20,14 +20,28 @@ for (let i = 0; i < 9; i++) {
   board.appendChild(div);
 }
 
-// Start-knapp
+// Start/slutt-knapp
 startBtn.onclick = () => {
-  if (running) return;
-  running = true;
-  lives = 3;
-  level = 1;
-  updateHUD();
-  nextLevel();
+  if (running) {
+    // Slutt spill
+    running = false;
+    clearInterval(timer);
+    document.querySelectorAll(".cell").forEach(c => clearCell(c));
+    lives = 3;
+    level = 1;
+    updateHUD();
+    startBtn.textContent = "▶ Start Spill";
+    startBtn.classList.remove("stop-mode");
+  } else {
+    // Start spill
+    running = true;
+    lives = 3;
+    level = 1;
+    updateHUD();
+    nextLevel();
+    startBtn.textContent = "■ Slutt Spill";
+    startBtn.classList.add("stop-mode");
+  }
 };
 
 // Neste level hvert 15 sek
@@ -53,10 +67,9 @@ function spawn() {
 
   cell.dataset.occupied = "1";
 
-  let bad = Math.random() < 0.2; // 20% bombe
+  let bad = Math.random() < 0.2;
   let special = false;
 
-  // Sirkusmann sjeldent (hver 3. level, liten sjanse)
   if (level % 3 === 0 && Math.random() < 0.15) {
     special = true;
   }
@@ -72,7 +85,7 @@ function spawn() {
     cell.innerHTML = '<img src="klovnefjes.jpg" alt="Klovn" class="clown">';
   }
 
-  const time = Math.max(400, 1200 - level * 80);
+  const time = Math.max(600, 1600 - level * 100);
   const t = setTimeout(() => {
     if (cell.dataset.type === "clown") loseLife();
     clearCell(cell);
@@ -111,6 +124,11 @@ function gameOver() {
   clearInterval(timer);
   alert(`Game Over! Du nådde level ${level}.`);
   document.querySelectorAll(".cell").forEach(c => clearCell(c));
+  lives = 3;
+  level = 1;
+  updateHUD();
+  startBtn.textContent = "▶ Start Spill";
+  startBtn.classList.remove("stop-mode");
 }
 
 // Klubbe følger musa
@@ -158,7 +176,7 @@ window.addEventListener("click", e => {
     clearCell(maybeCell);
   } else if (maybeCell.dataset.type === "sirkusmann") {
     clearCell(maybeCell);
-    lives++; // gi 1 liv tilbake
+    lives++;
     updateHUD();
   }
 });

@@ -25,11 +25,11 @@
   padding: 1.2rem;
   margin: 2rem auto;
   max-width: 600px;
-  box-shadow: 0 0 20px rgba(179, 0, 0, 0.4);              /* glød rundt boksen */
   text-align: center;
   font-family: "times new roman", cursive;   /* sirkusaktig font */
   color: #2b0b0b;
   position: relative;
+  box-shadow: 0 0 25px 10px rgba(223, 210, 41, 0.527); 
 }
 /*ytterramme – ser litt ut som sirkuslys */
 #box_kontroller::before, #box_liv::before {
