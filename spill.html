@@ -1,7 +1,33 @@
-<section>
-  <h1 id="overskrift">Om å gjøre å <span id="ingress">bare</span> slå klovnene</h1>
-  <div class="scoreContainer">
-    <h2 id="score">Score: 0</h2>
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Klovnejakten</title>
+  <link rel="stylesheet" href="spill.css" />
+</head>
+<body>
+  <h1>Klovnejakten</h1>
+
+<div id="info">
+  <div class="stat">
+    <span class="label"> Level:</span>
+    <b id="level">1</b>
   </div>
-  <div id="spillbrett"></div>
-</section>
+  <div class="stat">
+    <span class="label"> Liv:</span>
+    <b id="lives">3</b>
+  </div>
+  <button id="startBtn">▶ Start Spill</button>
+</div>
+
+  <div id="board"></div>
+
+  <p id="status">Slå klovnene – ikke treff bomben!</p>
+
+  <!-- Klubbe som følger musa -->
+  <img id="club" src="klubbe2.webp" alt="Klubbe" />
+
+  <script src="spill.js"></script>
+</body>
+</html>

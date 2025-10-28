@@ -1,36 +1,163 @@
-(function startSpill() {
-  const brett = document.getElementById("spillbrett");
-  const scoreEl = document.getElementById("score");
-  let score = 0;
+const board = document.getElementById("board");
+const levelEl = document.getElementById("level");
+const livesEl = document.getElementById("lives");
+const startBtn = document.getElementById("startBtn");
+const club = document.getElementById("club");
 
-  if (!brett || !scoreEl) return; // Sikkerhetssjekk
+let lives = 3;
+let level = 1;
+let running = false;
+let timer;
+let lastMouse = { x: 0, y: 0, time: Date.now() };
+let waveStart = Date.now();
 
-  // Lag 9 hull
-  for (let i = 0; i < 9; i++) {
-    const hull = document.createElement("div");
-    hull.classList.add("hull");
-    brett.appendChild(hull);
+// Lag 9 celler
+for (let i = 0; i < 9; i++) {
+  const div = document.createElement("div");
+  div.className = "cell";
+  div.dataset.index = i;
+  board.appendChild(div);
+}
+
+// Start-knapp
+startBtn.onclick = () => {
+  if (running) return;
+  running = true;
+  lives = 3;
+  level = 1;
+  updateHUD();
+  nextLevel();
+};
+
+// Neste level hvert 15 sek
+function nextLevel() {
+  if (!running) return;
+  clearInterval(timer);
+  spawn();
+  timer = setInterval(spawn, Math.max(400, 1000 - level * 100));
+  setTimeout(() => {
+    level++;
+    updateHUD();
+    nextLevel();
+  }, 15000);
+}
+
+// Spawn funksjon
+function spawn() {
+  if (!running) return;
+  const cells = Array.from(document.querySelectorAll(".cell"));
+  const idx = Math.floor(Math.random() * cells.length);
+  const cell = cells[idx];
+  if (cell.dataset.occupied === "1") return;
+
+  cell.dataset.occupied = "1";
+
+  let bad = Math.random() < 0.2; // 20% bombe
+  let special = false;
+
+  // Sirkusmann sjeldent (hver 3. level, liten sjanse)
+  if (level % 3 === 0 && Math.random() < 0.15) {
+    special = true;
   }
 
-  function visKlovn() {
-    const hullene = document.querySelectorAll(".hull");
-    hullene.forEach(h => h.innerHTML = "");
-
-    const tilfeldigHull = hullene[Math.floor(Math.random() * hullene.length)];
-    const klovn = document.createElement("img");
-    klovn.src = "klovnefjes.jpg";
-    klovn.alt = "klovn";
-    klovn.classList.add("klovn");
-
-    klovn.addEventListener("click", () => {
-      score++;
-      scoreEl.textContent = `Score: ${score}`;
-      klovn.remove();
-    });
-
-    tilfeldigHull.appendChild(klovn);
+  if (special) {
+    cell.dataset.type = "sirkusmann";
+    cell.innerHTML = `<img src="sirkusmann.png" alt="Sirkusmann" class="sirkusmann">`;
+  } else if (bad) {
+    cell.dataset.type = "bomb";
+    cell.innerHTML = `<img src="bombe.png" alt="Bombe" class="bombe">`;
+  } else {
+    cell.dataset.type = "clown";
+    cell.innerHTML = `<img src="klovnefjes.jpg" alt="Klovn" class="clown">`;
   }
 
-  setInterval(visKlovn, 1000);
-})();
+  const time = Math.max(400, 1200 - level * 80);
+  const t = setTimeout(() => {
+    if (cell.dataset.type === "clown") loseLife();
+    clearCell(cell);
+  }, time);
+  cell._timeout = t;
+}
 
+// Rydde celle
+function clearCell(cell) {
+  if (!cell) return;
+  cell.dataset.occupied = "0";
+  cell.dataset.type = "";
+  cell.innerHTML = "";
+  if (cell._timeout) {
+    clearTimeout(cell._timeout);
+    cell._timeout = null;
+  }
+}
+
+// Miste liv
+function loseLife() {
+  lives--;
+  updateHUD();
+  if (lives <= 0) gameOver();
+}
+
+// Oppdater HUD
+function updateHUD() {
+  livesEl.textContent = lives;
+  levelEl.textContent = level;
+}
+
+// Game over
+function gameOver() {
+  running = false;
+  clearInterval(timer);
+  alert(`Game Over! Du nådde level ${level}.`);
+  document.querySelectorAll(".cell").forEach(c => clearCell(c));
+}
+
+// Klubbe følger musa
+window.addEventListener("mousemove", e => {
+  club.style.left = e.clientX + "px";
+  club.style.top = e.clientY + "px";
+
+  const now = Date.now();
+  const dt = Math.max(1, now - lastMouse.time);
+  const dx = e.clientX - lastMouse.x;
+  const dy = e.clientY - lastMouse.y;
+  const baseAngle = Math.atan2(dy, dx) * (180 / Math.PI);
+  lastMouse = { x: e.clientX, y: e.clientY, time: now };
+  const wave = Math.sin((Date.now() - waveStart) / 200) * 12;
+  const angle = baseAngle / 4 + wave;
+  club.style.transform = `translate(-50%, -50%) rotate(${angle}deg)`;
+});
+
+// Klikk – slå!
+window.addEventListener("click", e => {
+  if (!running) return;
+  const orig = club.style.transform;
+  const swingAngle = 55;
+  const start = performance.now();
+
+  function animateSwing(now) {
+    const elapsed = now - start;
+    const progress = Math.min(1, elapsed / 160);
+    const ease = Math.sin(progress * Math.PI);
+    club.style.transform = `translate(-50%, -50%) rotate(${swingAngle * ease}deg)`;
+    if (progress < 1) requestAnimationFrame(animateSwing);
+    else club.style.transform = orig;
+  }
+  requestAnimationFrame(animateSwing);
+
+  const el = document.elementFromPoint(e.clientX, e.clientY);
+  if (!el) return;
+  const maybeCell = el.closest(".cell");
+  if (!maybeCell) return;
+
+  if (maybeCell.dataset.type === "clown") {
+    clearCell(maybeCell);
+  } else if (maybeCell.dataset.type === "bomb") {
+    loseLife();
+    clearCell(maybeCell);
+  } else if (maybeCell.dataset.type === "sirkusmann") {
+    clearCell(maybeCell);
+    lives++;          // gi 1 liv tilbake
+    updateHUD();
+  }
+});

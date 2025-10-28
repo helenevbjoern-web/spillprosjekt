@@ -1,7 +1,5 @@
 .omoss-side {
   margin-top: -30px; /* flytter hele seksjonen opp */
-  /* eller */
-  padding-top: 0;    /* hvis du har for mye luft over */
 }
 .info-beskrivelse {
   padding: 2rem; 
@@ -19,6 +17,10 @@ h1, h2 { /*overskrifter*/
   color: black; 
   margin-bottom: 1rem;
 } 
+.emoji {
+  font-size: 2rem;
+  margin-left: 0.5rem;
+}
 .rad-mal { 
   display: flex; 
   gap: 2rem; /* Avstand mellom boksene */ 
