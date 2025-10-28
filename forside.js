@@ -24,14 +24,40 @@ function visSide(filnavn) {
   
   // knapp til "spill"
 if (spillKnapp) {
-  spillKnapp.addEventListener('click', () => { /*Når man trykker på spillknappen begynner musikken og man kommer til spillsiden*/
-    const lyd = document.getElementById("bakgrunnMusikk"); /*spiller musikk*/
-    document.addEventListener("click", () => {     /*de fleste nettlesere blokkerer automatisk lyd, dette får lyden til å starte etter at man har klikket*/
-  if (lyd.paused) lyd.play();
-  });
+  spillKnapp.addEventListener('click', () => {
+    /* Når man trykker på spillknappen begynner musikken og man kommer til spillsiden */
+    const lyd = document.getElementById("bakgrunnMusikk");
+
+    // De fleste nettlesere blokkerer lyd før et klikk.
+    // Denne gjør at lyden starter etter første brukerklikk.
+    document.addEventListener("click", () => {
+      if (lyd.paused) lyd.play();
+    }, { once: true }); // 'once: true' gjør at det bare skjer én gang
+
+    // Start musikken når spillet åpnes
+    lyd.play();
+
+    // Vis spillsiden
     visSide('spill');
   });
 }
+
+// Funksjon for å vise en side og håndtere lyd
+function visSide(side) {
+  const lyd = document.getElementById("bakgrunnMusikk");
+
+  // Hvis du bruker flere seksjoner (f.eks. div’er med klassen .side)
+  // kan du skjule alle og vise bare den valgte:
+  document.querySelectorAll('.side').forEach(s => s.style.display = 'none');
+  document.getElementById(side).style.display = 'block';
+
+  // Når man går bort fra spillsiden → stopp musikken
+  if (side !== 'spill' && !lyd.paused) {
+    lyd.pause();
+    lyd.currentTime = 0; // starter fra begynnelsen neste gang
+  }
+}
+
 
 } else if (filnavn === 'spill') {
   $("#innhold").load("spill.html", function () {
