@@ -23,13 +23,15 @@ function visSide(filnavn) {
   document.body.appendChild(bilde);
   
   // knapp til "spill"
-  const spillKnapp = document.getElementById('spillKnapp');
-  if (spillKnapp) {
-    spillKnapp.addEventListener('click', () => {
-      visSide('spill'); // Dette laster spill.html
-    });
+if (spillKnapp) {
+  spillKnapp.addEventListener('click', () => { /*Når man trykker på spillknappen begynner musikken og man kommer til spillsiden*/
+    const lyd = document.getElementById("bakgrunnMusikk"); /*spiller musikk*/
+    document.addEventListener("click", () => {     /*de fleste nettlesere blokkerer automatisk lyd, dette får lyden til å starte etter at man har klikket*/
+  if (lyd.paused) lyd.play();
+  });
+    visSide('spill');
+  });
 }
-
 
 } else if (filnavn === 'spill') {
   $("#innhold").load("spill.html", function () {
