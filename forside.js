@@ -12,7 +12,7 @@ function visSide(filnavn) {
 
   if (filnavn === 'forside') {
     innhold.innerHTML = `
-      <h1 id="overskrift">Om å gjøre å <span id="ingress">bare</span> slå klovnene</h1>
+      <h1 id="overskrift"> 🎭 KLOVNEJAKTEN 🎭</h1>
         <button id="spillKnapp">Spill</button>
     `;
     const bilde = document.createElement('img');
@@ -38,8 +38,13 @@ function visSide(filnavn) {
     if (!eksisterendeScript) {
       const script = document.createElement("script");
       script.src = "spill.js";
-      script.defer = true;
-      document.body.appendChild(script);
+      script.onload = () => {
+        if (typeof window.startSpillAutomatisk === "function") {
+    window.startSpillAutomatisk(); // Start spillet automatisk
+  }
+};
+document.body.appendChild(script);
+
     }
 
     // Last spill.css hvis du har det

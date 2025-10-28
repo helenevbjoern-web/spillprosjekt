@@ -160,4 +160,11 @@ window.addEventListener("click", e => {
     lives++;          // gi 1 liv tilbake
     updateHUD();
   }
+
+window.startSpillAutomatisk = () => {
+  if (typeof startBtn !== "undefined" && typeof startBtn.onclick === "function") {
+    startBtn.onclick();
+  }
+};
+
 });

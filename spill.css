@@ -1,13 +1,6 @@
-body {
-  background: #df9393;
-  color: #900;
-  font-family: Arial, sans-serif;
-  text-align: center;
-  margin: 0;
-  padding: 40px;
+.spill-side{
+   margin-top: -50px;
 }
-
-
 #info {
   display: flex;
   justify-content: center;
@@ -22,6 +15,9 @@ body {
   width: fit-content;
   margin-inline: auto;
   transition: transform 0.2s ease;
+}
+#startBtn {
+  display: none;
 }
 
 #info:hover {
@@ -78,8 +74,6 @@ button {
   box-shadow: 0 0 10px rgba(255,100,100,0.5);
 }
 
-
-
 #board {
   display: grid;
   grid-template-columns: repeat(3, 150px);
@@ -92,7 +86,8 @@ button {
   background: white;
   border: 2px solid #d00;
   border-radius: 8px;
-  height: 150px;
+  height: 125px;
+  width: 150px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -126,7 +121,7 @@ button {
 #status {
   font-size: 14px;
   color: #700;
-  margin-top: 10px;
+  text-align: center;
 }
 
 /* Klubbe som følger musa */
