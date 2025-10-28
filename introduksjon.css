@@ -1,4 +1,4 @@
-.introduksjon-side {
+#introduksjon-side {
   background: repeating-linear-gradient(
     90deg,
     #fef8eb 0px,       /* kremhvit stripe */
@@ -6,7 +6,7 @@
     #f4a6a6 40px,      /* dus rødrosa stripe */
     #f4a6a6 80px
   );
-  background-size: cover;
+  
 }
 
   #box_kontroller, #box_poeng, #box_liv { /*tre uliek bokser*/
