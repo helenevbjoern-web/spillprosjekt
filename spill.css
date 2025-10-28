@@ -1,47 +1,186 @@
-#spillbrett {
-  display: grid;
-  grid-template-columns: repeat(3, 100px);
-  margin: 40px auto;
-  padding: 20px; /* gir plass til stripene */
-  background-image: url("./striper.jpg");
-  background-repeat: repeat; /* repeterer stripene */
-  background-size: cover; /* eller 'contain' hvis du vil tilpasse */
-  border-radius: 10px; /* valgfritt: avrundede hjørner */
-  width: max-content;
+body {
+  background: #df9393;
+  color: #900;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  margin: 0;
+  padding: 40px;
 }
-.hull {
-  width: 100px;
-  height: 100px;
-  background-color: #b48e8e;
-  border: 2px solid;
+
+
+#info {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  background: linear-gradient(135deg, #ffb3b3, #ff6666);
+  border: 3px solid #a00;
+  border-radius: 16px;
+  padding: 12px 20px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  width: fit-content;
+  margin-inline: auto;
+  transition: transform 0.2s ease;
+}
+
+#info:hover {
+  transform: scale(1.03);
+}
+button {
+  background: #d00;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+/* Level og liv */
+.stat {
+  background: rgba(255,255,255,0.9);
+  border-radius: 10px;
+  padding: 6px 14px;
+  box-shadow: inset 0 0 8px rgba(255,0,0,0.3);
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.stat b {
+  color: rgb(166, 25, 25);
+  text-shadow: 1px 1px 2px white;
+}
+
+/* Start-knapp */
+#startBtn {
+  background: linear-gradient(135deg, #ff4040, #cc0000);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 22px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(255,0,0,0.5);
+  transition: all 0.25s ease-in-out;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+#startBtn:hover {
+  background: linear-gradient(135deg, #ff6666, #c31111);
+  transform: scale(1.08);
+  box-shadow: 0 0 25px rgba(255,100,100,0.8);
+}
+
+/* Trykk-animasjon */
+#startBtn:active {
+  transform: scale(0.95);
+  box-shadow: 0 0 10px rgba(255,100,100,0.5);
+}
+
+
+
+#board {
+  display: grid;
+  grid-template-columns: repeat(3, 150px);
+  gap: 15px;
+  justify-content: center;
+  margin: 20px auto;
+}
+
+.cell {
+  background: white;
+  border: 2px solid #d00;
+  border-radius: 8px;
+  height: 150px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 2rem;
   cursor: pointer;
+  user-select: none;
+  position: relative;
+  overflow: hidden;
 }
-.muldvarp {
-  animation: pop 0.3s ease-in-out;
+
+/* Hull nederst i cellen */
+.cell:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70%;
+  height: 20%;
+  background: radial-gradient(ellipse at center, #333 60%, #000 100%);
+  border-top-left-radius: 100px;
+  border-top-right-radius: 100px;
+  z-index: 1;
+  opacity: 0.9;
+  pointer-events: none;
 }
-.klovn{
-  width: 105px;
-  height: 105px;
+
+.cell:active {
+  background: #ffd6d6;
 }
-@keyframes pop {
-  0% { transform: scale(0); }
-  100% { transform: scale(1); }
+
+#status {
+  font-size: 14px;
+  color: #700;
+  margin-top: 10px;
 }
-.scoreContainer {
-  display: flex;
-  justify-content: center;
-  margin-top: 20px;
+
+/* Klubbe som følger musa */
+#club {
+  position: fixed;
+  width: 130px;
+  height: 100px;
+  pointer-events: none;
+  transform-origin: 40% 70%;
+  z-index: 1000;
+  transition: transform 0.05s linear;
+  user-select: none;
 }
-#score {
-  font-size: 1.5rem;
-  color: #003049;
-  background-color: #ffe0b2;
-  padding: 0.5rem 1rem;
-  border: 2px solid #d62828;
-  border-radius: 10px;
-  box-shadow: 0 4px 10px rgba(214, 40, 40, 0.2);
+
+/* Klovn */
+.clown {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: relative;
+  z-index: 0;
+  transition: transform 0.2s;
+}
+
+.cell:hover .clown {
+  transform: translateY(-5%);
+}
+
+/* Bombe */
+.bombe {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+  position: relative;
+  z-index: 0;
+  pointer-events: none;
+  transform: scale(1.1);
+  transition: transform 0.2s ease-in-out;
+}
+
+.cell:hover .bombe {
+  transform: scale(1.2);
+}
+
+.sirkusmann {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: relative;
+  z-index: 0;
+  transform: scale(1);
+  transition: transform 0.2s ease-in-out;
+}
+
+.cell:hover .sirkusmann {
+  transform: scale(1.1);
 }
