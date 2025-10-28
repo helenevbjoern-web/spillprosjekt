@@ -13,3 +13,8 @@ document.addEventListener("DOMContentLoaded", () => {
     skjema.reset();
   });
 });
+
+const lyd = document.getElementById("bakgrunnMusikk");
+if (lyd && !lyd.paused) {
+  lyd.pause();
+  }
