@@ -1,28 +1,28 @@
-
-body { /*generelt på nettsiden*/
+.kontaktoss-side {
   font-family: 'Times New Roman', Times, serif;
   background-color: rgb(239, 163, 163);
+  padding-top: 0;
+  background-image: url('https://rubberjohnniesmasks.com/cdn/shop/files/VintageHappyClownMask.png?v=1708961549');
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  background-blend-mode: overlay; /*evt lighten*/
 }
-
-/* skjema
-form.skjema { /*generelt på nettsiden*/
+.skjema { /*selve skjemaet*/
   display: block;
-  max-width: 520px;
+  max-width: 570px; /*maksimal bredde */
   position: relative;
-  top: -30px;
+  transform: translateY(-40px); /**/
   margin: 0.5rem auto;
   padding: 2rem;
   background: linear-gradient(135deg, #fff8e1, #ffe0b2);
   border: 3px solid #d62828;
   border-radius: 16px;
-  box-shadow: 0 8px 25px rgba(214, 40, 40, 0.25);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 10px 25px rgba(214, 40, 40, 0.25);
 }
-
 h2 { /*overskriften: Kontakt oss 🎪*/
   text-align: center;
   color: #003049;
-  font-size: 1.8rem;
+  font-size: 2.2rem;
   letter-spacing: 1px;
   margin-bottom: 1rem;
   border-bottom: 3px double #d62828;
@@ -38,7 +38,6 @@ h2 { /*overskriften: Kontakt oss 🎪*/
   font-size: 0.95rem;
   line-height: 1.5;
 }
-
 .kontaktinfo span { /**/
   display: block;
   margin: 0.3rem 0;
@@ -62,7 +61,6 @@ form.skjema select {
   font-size: 1rem;
   font-family: "Times New Roman", Times, serif;
 }
-
 form.skjema input:focus,
 form.skjema textarea:focus,
 form.skjema select:focus {
@@ -70,18 +68,14 @@ form.skjema select:focus {
   box-shadow: 0 0 8px rgba(247, 127, 0, 0.5);
   outline: none;
 }
-
-/* === Tegnteller === */
-small {
+small { /* === Tegnteller === */
   display: block;
   margin-top: 0.3rem;
   text-align: right;
   font-size: 0.85rem;
   color: #555;
 }
-
-/* === Send-knapp === */
-form.skjema button[type="submit"] {
+form.skjema button[type="submit"] {/* === Send-knapp === */
   margin-top: 1.5rem;
   padding: 0.8rem 1.4rem;
   background: linear-gradient(90deg, #d62828, #f77f00);
@@ -105,21 +99,7 @@ form.skjema button[type="submit"]:hover {
   box-shadow: 0 6px 18px rgba(247, 127, 0, 0.4);
 }
 
-/* === Spinner (liten animasjon mens man sender) === */
-.spinner {
-  display: none;
-  margin-left: 8px;
-  width: 16px;
-  height: 16px;
-  border: 2px solid #ddd;
-  border-top-color: #2d6a4f;
-  border-radius: 50%;
-  animation: spin 0.6s linear infinite;
-}
 
-.spinner.vis {
-  display: inline-block;
-}
 
 /* === Takk for tilbakemelding === */
 #takkMelding {
@@ -130,10 +110,17 @@ form.skjema button[type="submit"]:hover {
   display: none;
 }
 .skjult {
-  display: block;
+  display: none;
 }
 .vis {
   display: block;
+  color: green;
+  font-weight: bold;
+  margin-top: 10px;
+}
+#spinner {
+  display: none;
+  margin-left: 10px;
 }
 
 #takkMelding.fadeIn {
