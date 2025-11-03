@@ -28,7 +28,3 @@ $(document).ready(function() {
   );
 });
 
-const lyd = document.getElementById("bakgrunnMusikk");
-if (lyd && !lyd.paused) {
-  lyd.pause();
-  }

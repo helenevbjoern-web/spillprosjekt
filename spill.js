@@ -1,3 +1,24 @@
+// Hent lyd-elementet
+const lyd = document.getElementById("bakgrunnMusikk");
+const bombelyd = document.getElementById("bombelyd");
+
+
+// Start musikk når spillsiden lastes
+if (lyd) {
+  lyd.currentTime = 0;
+  lyd.play().catch(() => {
+    console.log("Klikk for å starte musikk");
+  });
+}
+
+// Hvis du vil: stopp musikk når man forlater spillsiden
+window.addEventListener("beforeunload", () => {
+  if (lyd) {
+    lyd.pause();
+    lyd.currentTime = 0;
+  }
+});
+
 const board = document.getElementById("board");
 const levelEl = document.getElementById("level");
 const livesEl = document.getElementById("lives");
@@ -172,6 +193,10 @@ window.addEventListener("click", e => {
   if (maybeCell.dataset.type === "clown") {
     clearCell(maybeCell);
   } else if (maybeCell.dataset.type === "bomb") {
+          if (bombelyd) {
+      bombelyd.currentTime = 0;
+      bombelyd.play().catch(() => console.log("Klikk for å høre bombelyd"));
+    }
     loseLife();
     clearCell(maybeCell);
   } else if (maybeCell.dataset.type === "sirkusmann") {

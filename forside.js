@@ -1,5 +1,8 @@
 function visSide(filnavn) {
   const innhold = document.getElementById('innhold');
+ 
+
+
 
   // Fjern eventuell bakgrunnsbilde
   const eksisterendeBakgrunn = document.querySelector('.sirkusbakgrunn');
@@ -23,17 +26,15 @@ function visSide(filnavn) {
   document.body.appendChild(bilde);
   
   // knapp til "spill"
-if (spillKnapp) {
-  spillKnapp.addEventListener('click', () => { /*Når man trykker på spillknappen begynner musikken og man kommer til spillsiden*/
-    const lyd = document.getElementById("bakgrunnMusikk"); /*spiller musikk*/
-    document.addEventListener("click", () => {     /*de fleste nettlesere blokkerer automatisk lyd, dette får lyden til å starte etter at man har klikket*/
-  if (lyd.paused) lyd.play();
-  });
-    visSide('spill');
-  });
+    const spillKnapp = document.getElementById("spillKnapp");
+    if (spillKnapp) {
+      spillKnapp.addEventListener('click', () => {
+        visSide('spill');
+      });
+    }
 }
 
-} else if (filnavn === 'spill') {
+ else if (filnavn === 'spill') {
   $("#innhold").load("spill.html", function () {
     // Last spill.js
     const eksisterendeScript = document.querySelector(`script[src="spill.js"]`);
@@ -95,7 +96,7 @@ document.body.appendChild(script);
   const aktivKnapp = document.querySelector(`#${filnavn}Knapp`);
   if (aktivKnapp) {
     aktivKnapp.classList.add('aktiv');
-  }
+  
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -131,8 +132,4 @@ ticket.remove();
 // Lag nye tickets jevnlig
 setInterval(createTicket, 300);
 
-
-
-
-
-
+}

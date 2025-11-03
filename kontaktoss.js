@@ -14,7 +14,3 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-const lyd = document.getElementById("bakgrunnMusikk");
-if (lyd && !lyd.paused) {
-  lyd.pause();
-  }
