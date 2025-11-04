@@ -11,7 +11,7 @@ if (lyd) {
   });
 }
 
-// Hvis du vil: stopp musikk når man forlater spillsiden
+//stopper musikk når man forlater spillsiden
 window.addEventListener("beforeunload", () => {
   if (lyd) {
     lyd.pause();
@@ -193,9 +193,9 @@ window.addEventListener("click", e => {
   if (maybeCell.dataset.type === "clown") {
     clearCell(maybeCell);
   } else if (maybeCell.dataset.type === "bomb") {
-          if (bombelyd) {
-      bombelyd.currentTime = 0;
-      bombelyd.play().catch(() => console.log("Klikk for å høre bombelyd"));
+          if (bombelyd) { //sjekker at bombelyd finnes
+      bombelyd.currentTime = 0; //starter lyden fra sekund 0
+      bombelyd.play().catch(() => console.log("Klikk for bombelyd")); //spiller lyd når man klikker på bombe
     }
     loseLife();
     clearCell(maybeCell);
